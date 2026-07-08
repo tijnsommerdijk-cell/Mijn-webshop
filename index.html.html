@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RetroVault — Vintage Collectibles</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root { --retro-bg:#1a1a2e; --retro-card:#16213e; --retro-accent:#e94560; --retro-accent2:#0f3460; --retro-gold:#f9a826; --retro-green:#00d9ff; --retro-cream:#f5e6d3; --retro-pink:#ff6b9d; --retro-purple:#a855f7; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Space Mono',monospace; background:var(--retro-bg); color:var(--retro-cream); min-height:100vh; overflow-x:hidden; }
+body::before { content:''; position:fixed; top:0; left:0; width:100%; height:100%; background:repeating-linear-gradient(0deg,rgba(0,0,0,0.15),rgba(0,0,0,0.15) 1px,transparent 1px,transparent 2px); pointer-events:none; z-index:9999; }
+.header { background:linear-gradient(180deg,#0f0f23 0%,#1a1a2e 100%); border-bottom:3px solid var(--retro-accent); padding:0; position:sticky; top:0; z-index:1000; box-shadow:0 4px 20px rgba(233,69,96,0.3); }
+.header-top { display:flex; justify-content:space-between; align-items:center; padding:12px 30px; background:var(--retro-accent2); font-size:0.75rem; letter-spacing:2px; text-transform:uppercase; }
+.header-top span { color:var(--retro-green); text-shadow:0 0 10px var(--retro-green); }
+.header-main { display:flex; justify-content:space-between; align-items:center; padding:20px 30px; flex-wrap:wrap; gap:20px; }
+.logo { font-family:'Orbitron',sans-serif; font-size:2.5rem; font-weight:900; color:var(--retro-accent); text-shadow:0 0 10px var(--retro-accent),0 0 20px var(--retro-accent),0 0 40px var(--retro-accent); letter-spacing:4px; cursor:pointer; transition:all 0.3s; }
+.logo:hover { text-shadow:0 0 20px var(--retro-gold),0 0 40px var(--retro-gold),0 0 60px var(--retro-gold); color:var(--retro-gold); }
+.logo span { color:var(--retro-gold); }
+.search-bar { display:flex; align-items:center; background:var(--retro-card); border:2px solid var(--retro-accent2); border-radius:8px; overflow:hidden; max-width:400px; width:100%; }
+.search-bar input { background:transparent; border:none; padding:12px 16px; color:var(--retro-cream); font-family:'Space Mono',monospace; font-size:0.9rem; width:100%; outline:none; }
+.search-bar input::placeholder { color:rgba(245,230,211,0.4); }
+.search-bar button { background:var(--retro-accent); border:none; padding:12px 20px; cursor:pointer; color:white; font-family:'Orbitron',sans-serif; font-size:0.8rem; transition:all 0.3s; }
+.search-bar button:hover { background:var(--retro-gold); color:var(--retro-bg); }
+.header-actions { display:flex; gap:15px; align-items:center; }
+.header-btn { background:var(--retro-card); border:2px solid var(--retro-accent2); color:var(--retro-cream); padding:10px 20px; border-radius:8px; cursor:pointer; font-family:'Space Mono',monospace; font-size:0.85rem; display:flex; align-items:center; gap:8px; transition:all 0.3s; }
+.header-btn:hover { border-color:var(--retro-accent); box-shadow:0 0 15px rgba(233,69,96,0.3); }
+.cart-count { background:var(--retro-accent); color:white; border-radius:50%; width:22px; height:22px; display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:bold; }
+.nav-bar { display:flex; justify-content:center; gap:5px; padding:0 30px 15px; flex-wrap:wrap; }
+.nav-item { background:var(--retro-card); border:2px solid var(--retro-accent2); color:var(--retro-cream); padding:10px 24px; cursor:pointer; font-family:'Orbitron',sans-serif; font-size:0.8rem; letter-spacing:1px; text-transform:uppercase; transition:all 0.3s; border-radius:6px; position:relative; overflow:hidden; }
+.nav-item:hover,.nav-item.active { border-color:var(--retro-accent); color:var(--retro-accent); box-shadow:0 0 15px rgba(233,69,96,0.2); }
+.hero { background:linear-gradient(135deg,#0f0f23 0%,#1a1a2e 50%,#16213e 100%); padding:60px 30px; text-align:center; position:relative; overflow:hidden; }
+.hero::before { content:''; position:absolute; top:-50%; left:-50%; width:200%; height:200%; background:radial-gradient(circle,rgba(233,69,96,0.1) 0%,transparent 70%); animation:pulse 4s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{transform:scale(1);opacity:0.5;} 50%{transform:scale(1.1);opacity:0.8;} }
+.hero-content { position:relative; z-index:1; }
+.hero h1 { font-family:'Orbitron',sans-serif; font-size:3.5rem; font-weight:900; color:var(--retro-gold); text-shadow:0 0 20px var(--retro-gold),0 0 40px rgba(249,168,38,0.5); margin-bottom:20px; letter-spacing:4px; }
+.hero p { font-size:1.2rem; color:rgba(245,230,211,0.8); max-width:600px; margin:0 auto 30px; line-height:1.8; }
+.hero-stats { display:flex; justify-content:center; gap:40px; margin-top:40px; flex-wrap:wrap; }
+.stat-item { text-align:center; }
+.stat-number { font-family:'Orbitron',sans-serif; font-size:2.5rem; font-weight:900; color:var(--retro-accent); text-shadow:0 0 20px rgba(233,69,96,0.5); }
+.stat-label { font-size:0.8rem; color:rgba(245,230,211,0.6); text-transform:uppercase; letter-spacing:2px; margin-top:5px; }
+.main-content { padding:40px 30px; max-width:1400px; margin:0 auto; }
+.section-title { font-family:'Orbitron',sans-serif; font-size:2rem; color:var(--retro-gold); text-align:center; margin-bottom:40px; position:relative; display:inline-block; width:100%; }
+.section-title::after { content:''; display:block; width:100px; height:3px; background:linear-gradient(90deg,transparent,var(--retro-accent),transparent); margin:15px auto 0; }
+.filters { display:flex; justify-content:center; gap:15px; margin-bottom:40px; flex-wrap:wrap; }
+.filter-btn { background:var(--retro-card); border:2px solid var(--retro-accent2); color:var(--retro-cream); padding:10px 24px; border-radius:25px; cursor:pointer; font-family:'Space Mono',monospace; font-size:0.85rem; transition:all 0.3s; }
+.filter-btn:hover,.filter-btn.active { background:var(--retro-accent); border-color:var(--retro-accent); color:white; box-shadow:0 0 20px rgba(233,69,96,0.4); }
+.product-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:30px; margin-bottom:60px; }
+.product-card { background:var(--retro-card); border:2px solid var(--retro-accent2); border-radius:12px; overflow:hidden; transition:all 0.4s; position:relative; cursor:pointer; animation:slideInUp 0.5s ease forwards; }
+.product-card:hover { transform:translateY(-8px); border-color:var(--retro-accent); box-shadow:0 10px 40px rgba(233,69,96,0.2),0 0 60px rgba(233,69,96,0.1); }
+.product-image { width:100%; height:220px; background:linear-gradient(135deg,#0f3460 0%,#1a1a2e 100%); display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; }
+.product-image .icon { font-size:4rem; opacity:0.7; transition:all 0.3s; }
+.product-card:hover .product-image .icon { transform:scale(1.2); opacity:1; }
+.product-badge { position:absolute; top:10px; left:10px; background:var(--retro-accent); color:white; padding:4px 12px; border-radius:4px; font-size:0.7rem; font-weight:bold; text-transform:uppercase; letter-spacing:1px; z-index:2; }
+.product-badge.sale { background:var(--retro-gold); color:var(--retro-bg); }
+.product-badge.new { background:var(--retro-green); color:var(--retro-bg); }
+.product-favorite { position:absolute; top:10px; right:10px; background:rgba(22,33,62,0.8); border:2px solid var(--retro-accent2); color:var(--retro-cream); width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:1.1rem; transition:all 0.3s; z-index:2; }
+.product-favorite:hover,.product-favorite.active { background:var(--retro-accent); border-color:var(--retro-accent); color:white; }
+.product-info { padding:20px; }
+.product-category { font-size:0.75rem; color:var(--retro-green); text-transform:uppercase; letter-spacing:2px; margin-bottom:8px; }
+.product-name { font-family:'Orbitron',sans-serif; font-size:1.1rem; color:var(--retro-cream); margin-bottom:10px; line-height:1.4; }
+.product-desc { font-size:0.8rem; color:rgba(245,230,211,0.6); margin-bottom:15px; line-height:1.5; }
+.product-footer { display:flex; justify-content:space-between; align-items:center; }
+.product-price { font-family:'Orbitron',sans-serif; font-size:1.3rem; color:var(--retro-gold); font-weight:700; }
+.product-price .old-price { font-size:0.9rem; color:rgba(245,230,211,0.4); text-decoration:line-through; margin-left:8px; }
+.add-to-cart { background:var(--retro-accent); border:none; color:white; padding:10px 20px; border-radius:6px; cursor:pointer; font-family:'Space Mono',monospace; font-size:0.8rem; font-weight:bold; transition:all 0.3s; display:flex; align-items:center; gap:6px; }
+.add-to-cart:hover { background:var(--retro-gold); color:var(--retro-bg); box-shadow:0 0 20px rgba(249,168,38,0.4); }
+.cart-overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:2000; opacity:0; visibility:hidden; transition:all 0.3s; }
+.cart-overlay.active { opacity:1; visibility:visible; }
+.cart-sidebar { position:fixed; top:0; right:-450px; width:450px; max-width:90vw; height:100%; background:var(--retro-bg); border-left:3px solid var(--retro-accent); z-index:2001; transition:right 0.4s ease; display:flex; flex-direction:column; box-shadow:-10px 0 40px rgba(0,0,0,0.5); }
+.cart-sidebar.active { right:0; }
+.cart-header { padding:25px; border-bottom:2px solid var(--retro-accent2); display:flex; justify-content:space-between; align-items:center; }
+.cart-header h2 { font-family:'Orbitron',sans-serif; font-size:1.5rem; color:var(--retro-gold); }
+.cart-close { background:none; border:2px solid var(--retro-accent); color:var(--retro-accent); width:40px; height:40px; border-radius:50%; cursor:pointer; font-size:1.2rem; transition:all 0.3s; }
+.cart-close:hover { background:var(--retro-accent); color:white; }
+.cart-items { flex:1; overflow-y:auto; padding:20px; }
+.cart-empty { text-align:center; padding:60px 20px; color:rgba(245,230,211,0.5); }
+.cart-empty .icon { font-size:4rem; margin-bottom:20px; opacity:0.5; }
+.cart-item { display:flex; gap:15px; padding:15px; background:var(--retro-card); border:2px solid var(--retro-accent2); border-radius:10px; margin-bottom:15px; transition:all 0.3s; }
+.cart-item:hover { border-color:var(--retro-accent); }
+.cart-item-image { width:80px; height:80px; background:linear-gradient(135deg,#0f3460,#1a1a2e); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:2rem; flex-shrink:0; }
+.cart-item-info { flex:1; }
+.cart-item-name { font-family:'Orbitron',sans-serif; font-size:0.95rem; color:var(--retro-cream); margin-bottom:5px; }
+.cart-item-price { color:var(--retro-gold); font-weight:bold; font-size:0.9rem; }
+.cart-item-controls { display:flex; align-items:center; gap:10px; margin-top:10px; }
+.qty-btn { background:var(--retro-accent2); border:2px solid var(--retro-accent2); color:var(--retro-cream); width:30px; height:30px; border-radius:6px; cursor:pointer; font-family:'Space Mono',monospace; font-size:1rem; transition:all 0.3s; }
+.qty-btn:hover { border-color:var(--retro-accent); color:var(--retro-accent); }
+.qty-value { font-family:'Orbitron',sans-serif; font-size:1rem; color:var(--retro-cream); min-width:30px; text-align:center; }
+.remove-item { background:none; border:2px solid rgba(233,69,96,0.3); color:var(--retro-accent); padding:5px 12px; border-radius:6px; cursor:pointer; font-size:0.75rem; margin-left:auto; transition:all 0.3s; }
+.remove-item:hover { background:var(--retro-accent); color:white; border-color:var(--retro-accent); }
+.cart-footer { padding:25px; border-top:2px solid var(--retro-accent2); background:var(--retro-card); }
+.cart-total-row { display:flex; justify-content:space-between; margin-bottom:10px; font-size:0.9rem; }
+.cart-total-row.total { font-family:'Orbitron',sans-serif; font-size:1.3rem; color:var(--retro-gold); border-top:1px solid var(--retro-accent2); padding-top:15px; margin-top:15px; }
+.checkout-btn { width:100%; background:linear-gradient(135deg,var(--retro-accent),var(--retro-pink)); border:none; color:white; padding:16px; border-radius:10px; cursor:pointer; font-family:'Orbitron',sans-serif; font-size:1rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-top:20px; transition:all 0.3s; }
+.checkout-btn:hover { box-shadow:0 0 30px rgba(233,69,96,0.5); transform:translateY(-2px); }
+.checkout-modal { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:3000; display:flex; align-items:center; justify-content:center; opacity:0; visibility:hidden; transition:all 0.3s; }
+.checkout-modal.active { opacity:1; visibility:visible; }
+.checkout-content { background:var(--retro-bg); border:3px solid var(--retro-accent); border-radius:16px; width:90%; max-width:600px; max-height:90vh; overflow-y:auto; padding:40px; position:relative; box-shadow:0 0 60px rgba(233,69,96,0.3); }
+.checkout-close { position:absolute; top:15px; right:15px; background:none; border:2px solid var(--retro-accent); color:var(--retro-accent); width:40px; height:40px; border-radius:50%; cursor:pointer; font-size:1.2rem; transition:all 0.3s; }
+.checkout-close:hover { background:var(--retro-accent); color:white; }
+.checkout-content h2 { font-family:'Orbitron',sans-serif; font-size:1.8rem; color:var(--retro-gold); text-align:center; margin-bottom:30px; }
+.form-group { margin-bottom:20px; }
+.form-group label { display:block; font-size:0.85rem; color:var(--retro-green); margin-bottom:8px; text-transform:uppercase; letter-spacing:1px; }
+.form-group input,.form-group select { width:100%; background:var(--retro-card); border:2px solid var(--retro-accent2); color:var(--retro-cream); padding:14px; border-radius:8px; font-family:'Space Mono',monospace; font-size:0.95rem; outline:none; transition:all 0.3s; }
+.form-group input:focus,.form-group select:focus { border-color:var(--retro-accent); box-shadow:0 0 15px rgba(233,69,96,0.2); }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:15px; }
+.payment-methods { display:flex; gap:15px; margin-bottom:25px; flex-wrap:wrap; }
+.payment-method { flex:1; min-width:120px; background:var(--retro-card); border:2px solid var(--retro-accent2); border-radius:10px; padding:20px; text-align:center; cursor:pointer; transition:all 0.3s; }
+.payment-method:hover,.payment-method.selected { border-color:var(--retro-accent); background:rgba(233,69,96,0.1); }
+.payment-method.selected { box-shadow:0 0 20px rgba(233,69,96,0.2); }
+.payment-method .icon { font-size:2rem; margin-bottom:8px; }
+.payment-method .name { font-size:0.8rem; color:var(--retro-cream); }
+.place-order-btn { width:100%; background:linear-gradient(135deg,var(--retro-green),var(--retro-purple)); border:none; color:white; padding:18px; border-radius:10px; cursor:pointer; font-family:'Orbitron',sans-serif; font-size:1.1rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; transition:all 0.3s; margin-top:10px; }
+.place-order-btn:hover { box-shadow:0 0 30px rgba(0,217,255,0.5); transform:translateY(-2px); }
+.success-modal { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:4000; display:flex; align-items:center; justify-content:center; opacity:0; visibility:hidden; transition:all 0.3s; }
+.success-modal.active { opacity:1; visibility:visible; }
+.success-content { text-align:center; padding:40px; }
+.success-content .icon { font-size:5rem; margin-bottom:20px; animation:bounce 0.6s ease infinite alternate; }
+@keyframes bounce { from{transform:translateY(0);} to{transform:translateY(-20px);} }
+.success-content h2 { font-family:'Orbitron',sans-serif; font-size:2rem; color:var(--retro-green); margin-bottom:15px; }
+.success-content p { color:rgba(245,230,211,0.8); margin-bottom:30px; line-height:1.6; }
+.success-btn { background:var(--retro-accent); border:none; color:white; padding:14px 40px; border-radius:8px; cursor:pointer; font-family:'Orbitron',sans-serif; font-size:1rem; transition:all 0.3s; }
+.success-btn:hover { background:var(--retro-gold); color:var(--retro-bg); }
+.toast-container { position:fixed; bottom:30px; right:30px; z-index:5000; display:flex; flex-direction:column; gap:10px; }
+.toast { background:var(--retro-card); border:2px solid var(--retro-accent); border-radius:10px; padding:16px 24px; display:flex; align-items:center; gap:12px; color:var(--retro-cream); font-size:0.9rem; box-shadow:0 10px 30px rgba(0,0,0,0.5); transform:translateX(120%); transition:transform 0.4s ease; max-width:350px; }
+.toast.show { transform:translateX(0); }
+.toast-icon { font-size:1.5rem; }
+.footer { background:#0f0f23; border-top:3px solid var(--retro-accent); padding:60px 30px 30px; margin-top:60px; }
+.footer-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:40px; max-width:1200px; margin:0 auto; }
+.footer-section h3 { font-family:'Orbitron',sans-serif; font-size:1.1rem; color:var(--retro-gold); margin-bottom:20px; }
+.footer-section a { display:block; color:rgba(245,230,211,0.6); text-decoration:none; padding:8px 0; font-size:0.85rem; transition:all 0.3s; }
+.footer-section a:hover { color:var(--retro-accent); padding-left:10px; }
+.footer-bottom { text-align:center; padding-top:40px; margin-top:40px; border-top:1px solid var(--retro-accent2); color:rgba(245,230,211,0.4); font-size:0.8rem; }
+@keyframes slideInUp { from{opacity:0;transform:translateY(30px);} to{opacity:1;transform:translateY(0);} }
+::-webkit-scrollbar { width:8px; }
+::-webkit-scrollbar-track { background:var(--retro-bg); }
+::-webkit-scrollbar-thumb { background:var(--retro-accent2); border-radius:4px; }
+::-webkit-scrollbar-thumb:hover { background:var(--retro-accent); }
+@media(max-width:768px){ .hero h1{font-size:2rem;} .header-main{flex-direction:column;} .search-bar{max-width:100%;} .product-grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px;} .cart-sidebar{width:100%;} .form-row{grid-template-columns:1fr;} .hero-stats{gap:20px;} .stat-number{font-size:1.8rem;} }
+</style>
+</head>
+<body>
+<header class="header">
+<div class="header-top">
+<span>GRATIS VERZENDING VANAF 50 EURO</span>
+<span>24/7 KLANTENSERVICE</span>
+<span>EXCLUSIEVE VINTAGE COLLECTIBLES</span>
+</div>
+<div class="header-main">
+<div class="logo" onclick="showAllProducts()">Retro<span>Vault</span></div>
+<div class="search-bar">
+<input type="text" id="searchInput" placeholder="Zoek producten..." onkeyup="searchProducts()">
+<button onclick="searchProducts()">ZOEK</button>
+</div>
+<div class="header-actions">
+<button class="header-btn" onclick="showFavorites()">Favorieten</button>
+<button class="header-btn" onclick="toggleCart()">Winkelwagen <span class="cart-count" id="cartCount">0</span></button>
+</div>
+</div>
+<nav class="nav-bar">
+<button class="nav-item active" onclick="filterCategory('all')">Alle Producten</button>
+<button class="nav-item" onclick="filterCategory('electronics')">Elektronica</button>
+<button class="nav-item" onclick="filterCategory('gaming')">Gaming</button>
+<button class="nav-item" onclick="filterCategory('fashion')">Fashion</button>
+<button class="nav-item" onclick="filterCategory('home')">Woondecoratie</button>
+<button class="nav-item" onclick="filterCategory('music')">Muziek</button>
+</nav>
+</header>
+
+<section class="hero">
+<div class="hero-content">
+<h1>TERUG NAAR DE JAREN 80 EN 90</h1>
+<p>Ontdek onze exclusieve collectie vintage elektronica, retro gaming gear, en nostalgische collectibles. Ieder item vertelt een verhaal.</p>
+<div class="hero-stats">
+<div class="stat-item"><div class="stat-number">20+</div><div class="stat-label">Unieke Producten</div></div>
+<div class="stat-item"><div class="stat-number">100%</div><div class="stat-label">Authentiek</div></div>
+<div class="stat-item"><div class="stat-number">5★</div><div class="stat-label">Beoordeling</div></div>
+<div class="stat-item"><div class="stat-number">24h</div><div class="stat-label">Verzending</div></div>
+</div>
+</div>
+</section>
+
+<main class="main-content">
+<h2 class="section-title">ONZE COLLECTIE</h2>
+<div class="filters">
+<button class="filter-btn active" onclick="filterProducts('all')">Alles</button>
+<button class="filter-btn" onclick="filterProducts('sale')">Sale</button>
+<button class="filter-btn" onclick="filterProducts('new')">Nieuw</button>
+<button class="filter-btn" onclick="filterProducts('popular')">Populair</button>
+<button class="filter-btn" onclick="sortProducts('price-low')">Prijs Omhoog</button>
+<button class="filter-btn" onclick="sortProducts('price-high')">Prijs Omlaag</button>
+</div>
+<div class="product-grid" id="productGrid"></div>
+</main>
+
+<footer class="footer">
+<div class="footer-grid">
+<div class="footer-section"><h3>WINKEL</h3><a href="#">Nieuwe Collectie</a><a href="#">Bestsellers</a><a href="#">Sale</a><a href="#">Gift Cards</a></div>
+<div class="footer-section"><h3>KLANTENSERVICE</h3><a href="#">Contact</a><a href="#">Verzending en Retour</a><a href="#">FAQ</a><a href="#">Grootboek</a></div>
+<div class="footer-section"><h3>OVER ONS</h3><a href="#">Ons Verhaal</a><a href="#">Blog</a><a href="#">Carriere</a><a href="#">Partners</a></div>
+<div class="footer-section"><h3>JURIDISCH</h3><a href="#">Algemene Voorwaarden</a><a href="#">Privacybeleid</a><a href="#">Cookiebeleid</a><a href="#">Disclaimer</a></div>
+</div>
+<div class="footer-bottom"><p>2026 RetroVault - Vintage Collectibles. Alle rechten voorbehouden.</p><p style="margin-top:10px;">Gemaakt met liefde voor retro liefhebbers</p></div>
+</footer>
+
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+<div class="cart-header"><h2>WINKELWAGEN</h2><button class="cart-close" onclick="toggleCart()">X</button></div>
+<div class="cart-items" id="cartItems">
+<div class="cart-empty"><div class="icon">W</div><p>Je winkelwagen is leeg</p><p style="font-size:0.8rem;margin-top:10px;">Voeg producten toe om te beginnen</p></div>
+</div>
+<div class="cart-footer" id="cartFooter" style="display:none;">
+<div class="cart-total-row"><span>Subtotaal</span><span id="subtotal">0,00</span></div>
+<div class="cart-total-row"><span>Verzending</span><span id="shipping">0,00</span></div>
+<div class="cart-total-row total"><span>TOTAAL</span><span id="total">0,00</span></div>
+<button class="checkout-btn" onclick="openCheckout()">AFREKENEN</button>
+</div>
+</div>
+
+<div class="checkout-modal" id="checkoutModal">
+<div class="checkout-content">
+<button class="checkout-close" onclick="closeCheckout()">X</button>
+<h2>BETALING</h2>
+<div class="cart-total-row total" style="margin-bottom:25px;"><span>Totaal te betalen</span><span id="checkoutTotal">0,00</span></div>
+<h3 style="font-family:'Orbitron';font-size:1rem;color:var(--retro-gold);margin-bottom:15px;">KIES BETALINGSMETHODE</h3>
+<div class="payment-methods">
+<div class="payment-method selected" onclick="selectPayment(this,'ideal')"><div class="icon">I</div><div class="name">iDEAL</div></div>
+<div class="payment-method" onclick="selectPayment(this,'creditcard')"><div class="icon">C</div><div class="name">Creditcard</div></div>
+<div class="payment-method" onclick="selectPayment(this,'paypal')"><div class="icon">P</div><div class="name">PayPal</div></div>
+<div class="payment-method" onclick="selectPayment(this,'bancontact')"><div class="icon">B</div><div class="name">Bancontact</div></div>
+</div>
+<div id="idealForm" style="display:block;">
+<div class="form-group"><label>Kies je bank</label><select><option>ABN AMRO</option><option>ING</option><option>Rabobank</option><option>ASN Bank</option><option>SNS Bank</option><option>Triodos Bank</option><option>RegioBank</option><option>Van Lanschot</option><option>Knab</option><option>Bunq</option></select></div>
+</div>
+<div id="creditcardForm" style="display:none;">
+<div class="form-group"><label>Kaarthouder</label><input type="text" placeholder="Volledige naam"></div>
+<div class="form-group"><label>Kaartnummer</label><input type="text" placeholder="0000 0000 0000 0000"></div>
+<div class="form-row"><div class="form-group"><label>Vervaldatum</label><input type="text" placeholder="MM/JJ"></div><div class="form-group"><label>CVC</label><input type="text" placeholder="123"></div></div>
+</div>
+<div id="paypalForm" style="display:none;"><div class="form-group"><label>PayPal E-mail</label><input type="email" placeholder="jouw@email.nl"></div><p style="color:rgba(245,230,211,0.6);font-size:0.8rem;margin-top:10px;">Je wordt doorgestuurd naar PayPal om de betaling te voltooien.</p></div>
+<div id="bancontactForm" style="display:none;"><div class="form-group"><label>Naam kaarthouder</label><input type="text" placeholder="Volledige naam"></div><div class="form-group"><label>Kaartnummer</label><input type="text" placeholder="6703 0000 0000 0000"></div></div>
+<button class="place-order-btn" onclick="placeOrder()">BESTELLING PLAATSEN</button>
+</div>
+</div>
+
+<div class="success-modal" id="successModal">
+<div class="success-content">
+<div class="icon">Y</div>
+<h2>BESTELLING GEPLAATST!</h2>
+<p>Bedankt voor je aankoop bij RetroVault!<br>Je ontvangt binnen enkele minuten een bevestigingsmail.<br>Ordernummer: <strong>RV-2026-78492</strong></p>
+<button class="success-btn" onclick="closeSuccess()">VERDER WINKELEN</button>
+</div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+const products = [
+{id:1,name:"Sony Walkman TPS-L2",category:"electronics",price:249.99,oldPrice:299.99,badge:"sale",icon:"W",desc:"Originele 1979 Walkman - de eerste draagbare cassette-speler ooit gemaakt. In werkende staat."},
+{id:2,name:"Nintendo Game Boy Classic",category:"gaming",price:89.99,oldPrice:null,badge:"popular",icon:"G",desc:"De legendarische handheld console uit 1989. Inclusief Tetris cartridge."},
+{id:3,name:"Polaroid SX-70 Land Camera",category:"electronics",price:179.99,oldPrice:null,badge:"new",icon:"P",desc:"Iconische instant camera uit 1972. Vouwbaar design, volledig functioneel."},
+{id:4,name:"Atari 2600 Console",category:"gaming",price:129.99,oldPrice:159.99,badge:"sale",icon:"A",desc:"De console die gaming populariseerde. Inclusief 2 joysticks en 5 games."},
+{id:5,name:"Retro Neon Wall Clock",category:"home",price:59.99,oldPrice:null,badge:null,icon:"C",desc:"Gloeiende neon klok in jaren 80 stijl. Perfect voor je game room."},
+{id:6,name:"Vinyl Record Player",category:"music",price:149.99,oldPrice:null,badge:"popular",icon:"V",desc:"Draaitafel met Bluetooth en ingebouwde speakers. Draait 33, 45 en 78 RPM."},
+{id:7,name:"Cassette Tape Collection",category:"music",price:34.99,oldPrice:null,badge:"new",icon:"T",desc:"Set van 10 originele cassettebandjes uit de jaren 80 en 90."},
+{id:8,name:"Retro Arcade Machine",category:"gaming",price:899.99,oldPrice:1199.99,badge:"sale",icon:"R",desc:"Mini arcade kast met 3000+ klassieke games. 19-inch scherm."},
+{id:9,name:"Vintage Denim Jacket",category:"fashion",price:79.99,oldPrice:null,badge:null,icon:"J",desc:"Authentieke jaren 90 denim jacket. Vintage wash, unisex maat L."},
+{id:10,name:"Retro Sneakers Air",category:"fashion",price:119.99,oldPrice:null,badge:"popular",icon:"S",desc:"Limited edition retro sneakers. Jaren 90 colorway, maat 42-46."},
+{id:11,name:"Commodore 64 Computer",category:"electronics",price:199.99,oldPrice:null,badge:"new",icon:"M",desc:"De best verkochte computer ooit. Inclusief disk drive en 50 games."},
+{id:12,name:"Retro Neon Sign OPEN",category:"home",price:89.99,oldPrice:119.99,badge:"sale",icon:"N",desc:"Echte neon OPEN sign. Rood en blauw neon. 40x25 cm."},
+{id:13,name:"VHS Movie Collection",category:"home",price:49.99,oldPrice:null,badge:null,icon:"H",desc:"20 klassieke VHS films uit de jaren 80 en 90. Inclusief hoesjes."},
+{id:14,name:"Retro Sunglasses",category:"fashion",price:39.99,oldPrice:null,badge:"new",icon:"U",desc:"Wayfarer stijl zonnebril. UV400 bescherming, jaren 80 design."},
+{id:15,name:"Sega Genesis Console",category:"gaming",price:109.99,oldPrice:null,badge:"popular",icon:"E",desc:"16-bit klassieker met Sonic the Hedgehog. 2 controllers inbegrepen."},
+{id:16,name:"Retro Boombox Ghetto Blaster",category:"music",price:159.99,oldPrice:199.99,badge:"sale",icon:"B",desc:"Massive boombox met cassette, radio en Bluetooth. 50W output."},
+{id:17,name:"Vintage Film Camera",category:"electronics",price:89.99,oldPrice:null,badge:null,icon:"F",desc:"35mm film camera uit de jaren 70. Volledig mechanisch, geen batterijen nodig."},
+{id:18,name:"Retro Wall Art Posters",category:"home",price:29.99,oldPrice:null,badge:"new",icon:"O",desc:"Set van 6 posters: Star Wars, Back to the Future, Blade Runner."},
+{id:19,name:"Floppy Disk Collection",category:"electronics",price:24.99,oldPrice:null,badge:null,icon:"D",desc:"50 originele 3.5 floppy disks. Verschillende kleuren, leeg of met data."},
+{id:20,name:"Retro Backpack",category:"fashion",price:69.99,oldPrice:null,badge:"popular",icon:"K",desc:"Jaren 90 stijl rugzak. Waterdicht, laptop vak, neon accenten."}
+];
+
+let cart = [];
+let favorites = [];
+let currentFilter = 'all';
+let currentCategory = 'all';
+
+document.addEventListener('DOMContentLoaded', () => { renderProducts(); });
+
+function renderProducts(productsToRender = products) {
+const grid = document.getElementById('productGrid');
+grid.innerHTML = '';
+productsToRender.forEach((product, index) => {
+const card = document.createElement('div');
+card.className = 'product-card';
+card.style.animationDelay = index * 0.05 + 's';
+const isFav = favorites.includes(product.id);
+const badgeHtml = product.badge ? '<div class="product-badge ' + product.badge + '">' + getBadgeText(product.badge) + '</div>' : '';
+const oldPriceHtml = product.oldPrice ? '<span class="old-price">' + product.oldPrice.toFixed(2) + '</span>' : '';
+card.innerHTML = '<div class="product-image">' + badgeHtml + '<button class="product-favorite ' + (isFav ? 'active' : '') + '" onclick="toggleFavorite(event,' + product.id + ')">' + (isFav ? 'H' : 'h') + '</button><div class="icon">' + product.icon + '</div></div><div class="product-info"><div class="product-category">' + getCategoryName(product.category) + '</div><div class="product-name">' + product.name + '</div><div class="product-desc">' + product.desc + '</div><div class="product-footer"><div class="product-price">' + product.price.toFixed(2) + oldPriceHtml + '</div><button class="add-to-cart" onclick="addToCart(' + product.id + ')">+ TOEVOEGEN</button></div></div>';
+grid.appendChild(card);
+});
+}
+
+function getBadgeText(badge) { const badges = {sale:'Sale',new:'Nieuw',popular:'Populair'}; return badges[badge] || badge; }
+function getCategoryName(cat) { const names = {electronics:'Elektronica',gaming:'Gaming',fashion:'Fashion',home:'Woondecoratie',music:'Muziek'}; return names[cat] || cat; }
+
+function filterCategory(category) {
+currentCategory = category;
+document.querySelectorAll('.nav-item').forEach(btn => btn.classList.remove('active'));
+event.target.classList.add('active');
+let filtered = category === 'all' ? products : products.filter(p => p.category === category);
+renderProducts(filtered);
+}
+
+function filterProducts(filter) {
+currentFilter = filter;
+document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+event.target.classList.add('active');
+let filtered = products;
+if (filter !== 'all') filtered = products.filter(p => p.badge === filter);
+if (currentCategory !== 'all') filtered = filtered.filter(p => p.category === currentCategory);
+renderProducts(filtered);
+}
+
+function sortProducts(sortType) {
+let sorted = [...products];
+if (currentCategory !== 'all') sorted = sorted.filter(p => p.category === currentCategory);
+if (currentFilter !== 'all') sorted = sorted.filter(p => p.badge === currentFilter);
+if (sortType === 'price-low') sorted.sort((a,b) => a.price - b.price);
+else if (sortType === 'price-high') sorted.sort((a,b) => b.price - a.price);
+renderProducts(sorted);
+showToast('Producten gesorteerd!');
+}
+
+function searchProducts() {
+const query = document.getElementById('searchInput').value.toLowerCase();
+if (!query) { renderProducts(); return; }
+const filtered = products.filter(p => p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query) || getCategoryName(p.category).toLowerCase().includes(query));
+renderProducts(filtered);
+if (filtered.length === 0) {
+document.getElementById('productGrid').innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:60px;color:rgba(245,230,211,0.5);"><div style="font-size:3rem;margin-bottom:20px;">?</div><p>Geen producten gevonden voor "' + query + '"</p></div>';
+}
+}
+
+function showAllProducts() {
+document.getElementById('searchInput').value = '';
+currentCategory = 'all'; currentFilter = 'all';
+document.querySelectorAll('.nav-item').forEach(btn => btn.classList.remove('active'));
+document.querySelectorAll('.nav-item')[0].classList.add('active');
+document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+document.querySelectorAll('.filter-btn')[0].classList.add('active');
+renderProducts();
+window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function toggleFavorite(event, productId) {
+event.stopPropagation();
+const index = favorites.indexOf(productId);
+if (index > -1) { favorites.splice(index, 1); showToast('Verwijderd uit favorieten'); }
+else { favorites.push(productId); showToast('Toegevoegd aan favorieten!'); }
+renderProducts();
+}
+
+function showFavorites() {
+if (favorites.length === 0) { showToast('Je hebt nog geen favorieten'); return; }
+const favProducts = products.filter(p => favorites.includes(p.id));
+renderProducts(favProducts);
+showToast(favorites.length + ' favorieten getoond');
+}
+
+function addToCart(productId) {
+const product = products.find(p => p.id === productId);
+const existingItem = cart.find(item => item.id === productId);
+if (existingItem) existingItem.quantity++;
+else cart.push({...product, quantity:1});
+updateCartUI();
+showToast(product.name + ' toegevoegd!');
+}
+
+function removeFromCart(productId) { cart = cart.filter(item => item.id !== productId); updateCartUI(); }
+
+function updateQuantity(productId, change) {
+const item = cart.find(item => item.id === productId);
+if (item) {
+item.quantity += change;
+if (item.quantity <= 0) removeFromCart(productId);
+else updateCartUI();
+}
+}
+
+function updateCartUI() {
+const cartCount = document.getElementById('cartCount');
+const cartItems = document.getElementById('cartItems');
+const cartFooter = document.getElementById('cartFooter');
+const totalItems = cart.reduce((sum,item) => sum + item.quantity, 0);
+cartCount.textContent = totalItems;
+if (cart.length === 0) {
+cartItems.innerHTML = '<div class="cart-empty"><div class="icon">W</div><p>Je winkelwagen is leeg</p><p style="font-size:0.8rem;margin-top:10px;">Voeg producten toe om te beginnen</p></div>';
+cartFooter.style.display = 'none';
+} else {
+cartItems.innerHTML = cart.map(item => '<div class="cart-item"><div class="cart-item-image">' + item.icon + '</div><div class="cart-item-info"><div class="cart-item-name">' + item.name + '</div><div class="cart-item-price">' + (item.price * item.quantity).toFixed(2) + '</div><div class="cart-item-controls"><button class="qty-btn" onclick="updateQuantity(' + item.id + ',-1)">-</button><span class="qty-value">' + item.quantity + '</span><button class="qty-btn" onclick="updateQuantity(' + item.id + ',1)">+</button><button class="remove-item" onclick="removeFromCart(' + item.id + ')">Verwijder</button></div></div></div>').join('');
+const subtotal = cart.reduce((sum,item) => sum + (item.price * item.quantity), 0);
+const shipping = subtotal >= 50 ? 0 : 4.99;
+const total = subtotal + shipping;
+document.getElementById('subtotal').textContent = subtotal.toFixed(2);
+document.getElementById('shipping').textContent = shipping === 0 ? 'GRATIS' : shipping.toFixed(2);
+document.getElementById('total').textContent = total.toFixed(2);
+cartFooter.style.display = 'block';
+}
+}
+
+function toggleCart() {
+document.getElementById('cartOverlay').classList.toggle('active');
+document.getElementById('cartSidebar').classList.toggle('active');
+}
+
+function openCheckout() {
+if (cart.length === 0) { showToast('Je winkelwagen is leeg!'); return; }
+const subtotal = cart.reduce((sum,item) => sum + (item.price * item.quantity), 0);
+const shipping = subtotal >= 50 ? 0 : 4.99;
+const total = subtotal + shipping;
+document.getElementById('checkoutTotal').textContent = total.toFixed(2);
+document.getElementById('checkoutModal').classList.add('active');
+toggleCart();
+}
+
+function closeCheckout() { document.getElementById('checkoutModal').classList.remove('active'); }
+
+function selectPayment(element, method) {
+document.querySelectorAll('.payment-method').forEach(el => el.classList.remove('selected'));
+element.classList.add('selected');
+document.getElementById('idealForm').style.display = 'none';
+document.getElementById('creditcardForm').style.display = 'none';
+document.getElementById('paypalForm').style.display = 'none';
+document.getElementById('bancontactForm').style.display = 'none';
+document.getElementById(method + 'Form').style.display = 'block';
+}
+
+function placeOrder() {
+closeCheckout();
+document.getElementById('successModal').classList.add('active');
+cart = [];
+updateCartUI();
+}
+
+function closeSuccess() {
+document.getElementById('successModal').classList.remove('active');
+}
+
+function showToast(message) {
+const container = document.getElementById('toastContainer');
+const toast = document.createElement('div');
+toast.className = 'toast';
+toast.innerHTML = '<span class="toast-icon">!</span><span>' + message + '</span>';
+container.appendChild(toast);
+setTimeout(() => toast.classList.add('show'), 10);
+setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 400); }, 3000);
+}
+</script>
+</body>
+</html>
